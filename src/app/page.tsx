@@ -1,66 +1,46 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import GameSetup from '@/components/GameSetup/GameSetup';
+import styles from './page.module.css';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <div className={`page-wrapper ${styles.page}`}>
+      {/* Hero Header */}
+      <header className={styles.hero}>
+        <div className={styles.heroContent}>
+          <div className={`${styles.logoMark} animate-float`}>🏓</div>
+          <h1 className={styles.heroTitle}>
+            PingPong
+            <span className={styles.heroAccent}> Counter</span>
+          </h1>
+          <p className={styles.heroDesc}>
+            Pencatat skor ping pong profesional — single & double, set tracker, serve indicator, dan leaderboard.
           </p>
+          <div className={styles.heroBadges}>
+            <span className="badge badge-cyan">🎯 Real-time</span>
+            <span className="badge badge-purple">🏆 Leaderboard</span>
+            <span className="badge badge-gold">📱 PWA</span>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </header>
+
+      {/* Setup Form */}
+      <main className={`container ${styles.main}`}>
+        <div className={`card card-glass ${styles.setupCard}`}>
+          <div className={styles.setupHeader}>
+            <h2 className={styles.setupTitle}>Mulai Permainan</h2>
+            <Link href="/leaderboard" id="nav-leaderboard" className={`btn btn-ghost btn-sm ${styles.lbLink}`}>
+              🏆 Leaderboard
+            </Link>
+          </div>
+          <GameSetup />
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className={styles.footer}>
+        <p>Made with ❤️ for ping pong lovers</p>
+      </footer>
     </div>
   );
 }

@@ -1,0 +1,77 @@
+.wrapper {
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border);
+  padding: 1.25rem 1.5rem;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+}
+
+.wrapperA {
+  background: linear-gradient(135deg, rgba(0,229,200,0.1), rgba(0,229,200,0.04));
+  border-color: rgba(0, 229, 200, 0.4);
+}
+
+.wrapperB {
+  background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(168,85,247,0.04));
+  border-color: rgba(168, 85, 247, 0.4);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.leftCol {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.dotWrapper {
+  flex-shrink: 0;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.playerName {
+  font-size: 1.6rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.playerNameA { color: var(--team-a); text-shadow: 0 0 15px rgba(0, 229, 200, 0.4); }
+.playerNameB { color: var(--team-b); text-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.changeHint {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rightCol {
+    align-items: flex-start;
+  }
+}
