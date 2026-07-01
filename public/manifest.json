@@ -1,6 +1,6 @@
 {
   "name": "PingPong Counter",
-  "short_name": "PingPong",
+  "short_name": "PingPong Counter",
   "description": "Professional ping pong score tracker with single & double mode, set tracking, serve indicator, and leaderboard.",
   "start_url": "/",
   "display": "standalone",
@@ -9,7 +9,10 @@
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "id",
-  "categories": ["sports", "utilities"],
+  "categories": [
+    "sports",
+    "utilities"
+  ],
   "icons": [
     {
       "src": "/icons/icon-192x192.png",
